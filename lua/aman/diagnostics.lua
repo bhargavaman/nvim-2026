@@ -28,7 +28,11 @@ vim.diagnostic.config({
   underline = true,
   severity_sort = true,
   update_in_insert = false, -- less flicker
-  jump = { float = true },
+  jump = {
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+    end,
+  },
   float = {
     border = "rounded",
     source = true,
@@ -58,7 +62,7 @@ vim.diagnostic.config({
 local diagnostic_goto = function(next, severity)
   severity = severity and vim.diagnostic.severity[severity] or nil
   return function()
-    vim.diagnostic.jump({ count = next and 1 or -1, float = true, severity = severity })
+    vim.diagnostic.jump({ count = next and 1 or -1, severity = severity })
   end
 end
 
