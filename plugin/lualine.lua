@@ -70,7 +70,12 @@ require("lualine").setup({
     },
     lualine_x = { progress_status },
     lualine_y = { "diagnostics", "filetype" },
-    lualine_z = { "location" },
+    lualine_z = {
+      function()
+        return require("opencode").statusline()
+      end,
+      "location",
+    },
   },
   tabline = {
     --lualine_a = { 'tabs' }
